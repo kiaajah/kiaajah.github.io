@@ -1,1 +1,1064 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brownies MIMI - Fudgy, Delicious & Premium Handmade Brownies</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#F3EBE3',        /* Warm Cream Beige matching logo background */
+              card: '#FCF8F5',      /* Slightly lighter cream for cards */
+              dark: '#3E2312',      /* Deep Rich Chocolate Brown matching "Brownies" text */
+              medium: '#5C381E',    /* Warm Brown accent */
+              red: '#8C1D24',       /* Deep Crimson Red matching "MIMI" text */
+              redhover: '#70151B',
+              gold: '#D4A373',      /* Warm baked gold accent */
+              lightgold: '#FAF0E6'
+            }
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F3EBE3;
+      color: #3E2312;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-logo-brownies {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .font-logo-mimi {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+    }
+    .shadow-custom {
+      box-shadow: 0 10px 30px -5px rgba(62, 35, 18, 0.08);
+    }
+    .shadow-card {
+      box-shadow: 0 4px 20px rgba(62, 35, 18, 0.06);
+    }
+    /* Hide scrollbar for clean UI */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-red selection:text-white">
+
+  <!-- ================= HEADER & NAVIGATION ================= -->
+  <header class="sticky top-0 z-40 bg-[#F3EBE3]/90 backdrop-blur-md border-b border-brand-dark/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo Brand (Foto Gambar Logo Resmi) -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="relative h-14 w-auto flex items-center justify-center">
+          <img src="https://cdn.phototourl.com/free/2026-08-13-f59cecad-99b8-4245-ad32-f59ba3409fab.png" alt="Logo Brownies MIMI" class="h-14 w-auto object-contain transform group-hover:scale-105 transition-transform">
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden md:flex items-center gap-8 font-medium text-brand-dark/80 text-sm">
+        <a href="#home" class="hover:text-brand-red transition-colors">Beranda</a>
+        <a href="#menu" class="hover:text-brand-red transition-colors">Menu Varian</a>
+        <a href="#custom" class="hover:text-brand-red transition-colors flex items-center gap-1.5">
+          <span>Custom Box</span>
+          <span class="text-[10px] bg-brand-red text-white font-bold px-1.5 py-0.5 rounded-full">New</span>
+        </a>
+        <a href="#keunggulan" class="hover:text-brand-red transition-colors">Keunggulan</a>
+        <a href="#testimoni" class="hover:text-brand-red transition-colors">Testimoni</a>
+        <a href="#kontak" class="hover:text-brand-red transition-colors">Kontak</a>
+      </nav>
+
+      <!-- Cart Button & WhatsApp Action -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleCartModal()" class="relative p-2.5 rounded-full bg-white text-brand-dark hover:text-brand-red shadow-sm transition-all hover:scale-105" aria-label="Keranjang Belanja">
+          <i class="fa-solid fa-bag-shopping text-lg"></i>
+          <span id="cart-count" class="absolute -top-1 -right-1 bg-brand-red text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-[#F3EBE3]">0</span>
+        </button>
+
+        <a href="https://wa.me/6285775339773?text=Halo%20Brownies%20MIMI,%20saya%20ingin%20bertanya%20mengenai%20pemesanan%20brownies." target="_blank" class="hidden sm:inline-flex items-center gap-2 bg-brand-red hover:bg-brand-redhover text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>Pesan Langsung</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-brand-dark text-xl" aria-label="Buka Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-bg border-b border-brand-dark/10 px-4 py-4 space-y-3">
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-2 text-brand-dark font-medium">Beranda</a>
+      <a href="#menu" onclick="toggleMobileMenu()" class="block py-2 text-brand-dark font-medium">Menu Varian</a>
+      <a href="#custom" onclick="toggleMobileMenu()" class="block py-2 text-brand-dark font-medium">Custom Box</a>
+      <a href="#keunggulan" onclick="toggleMobileMenu()" class="block py-2 text-brand-dark font-medium">Keunggulan</a>
+      <a href="#testimoni" onclick="toggleMobileMenu()" class="block py-2 text-brand-dark font-medium">Testimoni</a>
+      <a href="#kontak" onclick="toggleMobileMenu()" class="block py-2 text-brand-dark font-medium">Kontak</a>
+      <a href="https://wa.me/6285775339773?text=Halo%20Brownies%20MIMI,%20saya%20ingin%20bertanya%20mengenai%20pemesanan%20brownies." target="_blank" class="flex items-center justify-center gap-2 w-full bg-brand-red text-white py-3 rounded-xl font-bold mt-2">
+        <i class="fa-brands fa-whatsapp"></i> Order via WhatsApp
+      </a>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="relative pt-8 pb-16 md:py-20 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Hero Text -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-brand-dark/10 text-brand-dark text-xs sm:text-sm font-semibold shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
+              Freshly Baked Everyday with Premium Butter & Chocolate
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-brand-dark leading-tight">
+              Kelezatan <span class="text-brand-red underline decoration-brand-gold/50 underline-offset-8">Fudgy Brownies</span> Lumer di Setiap Gigitan.
+            </h1>
+
+            <p class="text-brand-dark/80 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Dibuat dari racikan cokelat murni berkualitas tinggi. Menghasilkan tekstur <span class="font-semibold text-brand-dark">shiny crust renyah</span> di luar dan super <span class="font-semibold text-brand-dark">lembut & lumer (fudgy)</span> di dalam.
+            </p>
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#menu" class="w-full sm:w-auto bg-brand-dark hover:bg-brand-medium text-white px-8 py-4 rounded-full font-bold text-base transition-all shadow-lg hover:shadow-xl text-center transform hover:-translate-y-0.5">
+                Pilih Varian Favorite <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+              </a>
+              <a href="https://wa.me/6285775339773?text=Halo%20Brownies%20MIMI,%20saya%20mau%20order%20Custom%20Box%20Brownies" target="_blank" class="w-full sm:w-auto bg-white border-2 border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white px-8 py-3.5 rounded-full font-bold text-base transition-all text-center">
+                Chat WA Langsung <i class="fa-brands fa-whatsapp ml-2 text-base text-green-600"></i>
+              </a>
+            </div>
+
+            <!-- Features Quick Badges -->
+            <div class="pt-8 border-t border-brand-dark/10 grid grid-cols-3 gap-4 text-center lg:text-left">
+              <div>
+                <p class="text-2xl font-serif font-bold text-brand-dark">100%</p>
+                <p class="text-xs text-brand-dark/70 font-medium">Cokelat Murni</p>
+              </div>
+              <div>
+                <p class="text-2xl font-serif font-bold text-brand-dark">0%</p>
+                <p class="text-xs text-brand-dark/70 font-medium">Bahan Pengawet</p>
+              </div>
+              <div>
+                <p class="text-2xl font-serif font-bold text-brand-red">4.9/5★</p>
+                <p class="text-xs text-brand-dark/70 font-medium">5,000+ Pelanggan</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Image Showcase (Menggunakan Foto Logo Utama) -->
+          <div class="lg:col-span-5 relative flex justify-center">
+            <div class="absolute w-72 h-72 sm:w-96 sm:h-96 bg-brand-gold/20 rounded-full blur-3xl -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+            
+            <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-custom border border-brand-dark/10 max-w-md w-full">
+              
+              <div class="relative flex flex-col items-center py-8 px-4 bg-[#FAF5EF] rounded-2xl border border-brand-dark/5">
+                
+                <!-- Display Official Logo -->
+                <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center p-2">
+                  <img src="https://cdn.phototourl.com/free/2026-08-13-f59cecad-99b8-4245-ad32-f59ba3409fab.png" alt="Brownies MIMI Logo" class="max-w-full max-h-full object-contain filter drop-shadow-md">
+                </div>
+
+                <div class="text-center mt-3">
+                  <p class="text-xs text-brand-dark/70 font-semibold tracking-widest uppercase">Authentic Handmade Recipe</p>
+                </div>
+
+              </div>
+
+              <!-- Floating Sticker Tag -->
+              <div class="absolute -bottom-4 -right-4 bg-brand-red text-white p-4 rounded-2xl shadow-xl flex items-center gap-3 border-2 border-white transform rotate-3">
+                <i class="fa-solid fa-fire-flame-curved text-yellow-300 text-2xl"></i>
+                <div>
+                  <p class="text-[10px] uppercase tracking-wider font-bold text-white/80">Favorit Hari Ini</p>
+                  <p class="text-sm font-bold">Shiny Crust Fudgy</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= BRAND VALUE / HIGHLIGHTS ================= -->
+    <section id="keunggulan" class="py-12 bg-white/60 border-y border-brand-dark/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="bg-brand-bg/50 p-6 rounded-2xl border border-brand-dark/5 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-brand-dark text-brand-gold flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-cookie-bite"></i>
+            </div>
+            <div>
+              <h3 class="font-serif font-bold text-lg text-brand-dark">Pure Cocoa Paste</h3>
+              <p class="text-xs text-brand-dark/70 mt-1 leading-relaxed">Menggunakan dark chocolate kualitas tinggi tanpa perasa buatan.</p>
+            </div>
+          </div>
+
+          <div class="bg-brand-bg/50 p-6 rounded-2xl border border-brand-dark/5 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-brand-red text-white flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-fire"></i>
+            </div>
+            <div>
+              <h3 class="font-serif font-bold text-lg text-brand-dark">Freshly Baked</h3>
+              <p class="text-xs text-brand-dark/70 mt-1 leading-relaxed">Dipanggang setiap pagi sesuai pesanan agar selalu fresh & renyah.</p>
+            </div>
+          </div>
+
+          <div class="bg-brand-bg/50 p-6 rounded-2xl border border-brand-dark/5 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-brand-dark text-brand-gold flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-box-tissue"></i>
+            </div>
+            <div>
+              <h3 class="font-serif font-bold text-lg text-brand-dark">Eksklusif Packaging</h3>
+              <p class="text-xs text-brand-dark/70 mt-1 leading-relaxed">Kotak tebal elegan cocok untuk hadiah, hampers, & acara spesial.</p>
+            </div>
+          </div>
+
+          <div class="bg-brand-bg/50 p-6 rounded-2xl border border-brand-dark/5 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-brand-red text-white flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-truck-fast"></i>
+            </div>
+            <div>
+              <h3 class="font-serif font-bold text-lg text-brand-dark">Aman Kirim Kota</h3>
+              <p class="text-xs text-brand-dark/70 mt-1 leading-relaxed">Pengiriman aman memakai bubble wrap tebal tahan hingga 7-10 hari.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= MENU & VARIAN CATALOG ================= -->
+    <section id="menu" class="py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-brand-red font-bold text-sm uppercase tracking-widest">Pilihan Terfavorit</span>
+          <h2 class="text-3xl sm:text-4xl font-serif font-bold text-brand-dark mt-1">Menu Varian Brownies MIMI</h2>
+          <p class="text-brand-dark/70 text-sm sm:text-base mt-2">Pilih varian favorit Anda, nikmati kelezatan legit dengan aneka topping pilihan premium.</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex items-center justify-center gap-2 mb-10 overflow-x-auto pb-2 no-scrollbar">
+          <button onclick="filterMenu('all')" class="tab-btn active font-semibold text-sm px-5 py-2.5 rounded-full bg-brand-dark text-white shadow-md transition-all">Semua Menu</button>
+          <button onclick="filterMenu('fudgy')" class="tab-btn font-semibold text-sm px-5 py-2.5 rounded-full bg-white text-brand-dark border border-brand-dark/10 hover:border-brand-dark transition-all">Fudgy Classic</button>
+          <button onclick="filterMenu('topping')" class="tab-btn font-semibold text-sm px-5 py-2.5 rounded-full bg-white text-brand-dark border border-brand-dark/10 hover:border-brand-dark transition-all">Topping Premium</button>
+          <button onclick="filterMenu('bites')" class="tab-btn font-semibold text-sm px-5 py-2.5 rounded-full bg-white text-brand-dark border border-brand-dark/10 hover:border-brand-dark transition-all">Mini Bites Box</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Product Card 1 -->
+          <div class="product-item fudgy bg-white rounded-3xl p-5 border border-brand-dark/10 shadow-card hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+            <div>
+              <div class="relative overflow-hidden rounded-2xl bg-brand-bg h-56 mb-4">
+                <span class="absolute top-3 left-3 bg-brand-red text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10 shadow-md">Best Seller</span>
+                <img src="https://cdn.phototourl.com/free/2026-08-13-03efde91-9357-40ed-a88b-dae5779bf7b2.jpg" alt="Fudgy Original Shiny Crust" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-semibold text-brand-red">Ukuran 20x10 cm</span>
+                <span class="text-xs text-brand-dark/60"><i class="fa-solid fa-star text-amber-500"></i> 4.9 (230)</span>
+              </div>
+              <h3 class="text-xl font-serif font-bold text-brand-dark group-hover:text-brand-red transition-colors">Fudgy Original Shiny Crust</h3>
+              <p class="text-brand-dark/70 text-xs mt-2 line-clamp-2">Tekstur asli brownies fudgy dengan lapisan atas shiny crust renyah dan bagian dalam lumer super cokelat.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-brand-dark/10 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] text-brand-dark/60 uppercase">Harga</p>
+                <p class="text-lg font-bold text-brand-dark">Rp 55.000</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="addToCart(1, 'Fudgy Original Shiny Crust', 55000, '20x10 cm')" class="bg-brand-dark hover:bg-brand-medium text-white px-3 py-2.5 rounded-xl transition-all flex items-center gap-1 text-xs font-bold shadow-md" title="Tambah ke keranjang">
+                  <i class="fa-solid fa-cart-plus"></i>
+                </button>
+                <button onclick="directWAProduct('Fudgy Original Shiny Crust', 'Rp 55.000', '20x10 cm')" class="bg-green-600 hover:bg-green-700 text-white px-3.5 py-2.5 rounded-xl transition-all flex items-center gap-1.5 text-xs font-bold shadow-md">
+                  <i class="fa-brands fa-whatsapp text-sm"></i> Pesan WA
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Card 2 -->
+          <div class="product-item topping bg-white rounded-3xl p-5 border border-brand-dark/10 shadow-card hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+            <div>
+              <div class="relative overflow-hidden rounded-2xl bg-brand-bg h-56 mb-4">
+                <span class="absolute top-3 left-3 bg-brand-dark text-brand-gold text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10 shadow-md">Favorite Topping</span>
+                <img src="https://cdn.phototourl.com/free/2026-08-13-92bfcaaf-ad1f-4288-9a66-e840418c5205.jpg" alt="Almond & Choco Chip Mix" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-semibold text-brand-red">Ukuran 20x20 cm</span>
+                <span class="text-xs text-brand-dark/60"><i class="fa-solid fa-star text-amber-500"></i> 5.0 (180)</span>
+              </div>
+              <h3 class="text-xl font-serif font-bold text-brand-dark group-hover:text-brand-red transition-colors">Almond & Choco Chip Mix</h3>
+              <p class="text-brand-dark/70 text-xs mt-2 line-clamp-2">Perpaduan gurihnya irisan kacang almond panggang dan lelehan choco chip premium di atas brownies fudgy.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-brand-dark/10 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] text-brand-dark/60 uppercase">Harga</p>
+                <p class="text-lg font-bold text-brand-dark">Rp 85.000</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="addToCart(2, 'Almond & Choco Chip Mix', 85000, '20x20 cm')" class="bg-brand-dark hover:bg-brand-medium text-white px-3 py-2.5 rounded-xl transition-all flex items-center gap-1 text-xs font-bold shadow-md" title="Tambah ke keranjang">
+                  <i class="fa-solid fa-cart-plus"></i>
+                </button>
+                <button onclick="directWAProduct('Almond & Choco Chip Mix', 'Rp 85.000', '20x20 cm')" class="bg-green-600 hover:bg-green-700 text-white px-3.5 py-2.5 rounded-xl transition-all flex items-center gap-1.5 text-xs font-bold shadow-md">
+                  <i class="fa-brands fa-whatsapp text-sm"></i> Pesan WA
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Card 3 -->
+          <div class="product-item topping bg-white rounded-3xl p-5 border border-brand-dark/10 shadow-card hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+            <div>
+              <div class="relative overflow-hidden rounded-2xl bg-brand-bg h-56 mb-4">
+                <span class="absolute top-3 left-3 bg-brand-red text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10 shadow-md">Premium Lotus</span>
+                <img src="https://cdn.phototourl.com/free/2026-08-13-d61373a9-648b-424a-a77c-506d294b77ad.jpg" alt="Lotus Biscoff Deluxe Swirl" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-semibold text-brand-red">Ukuran 20x20 cm</span>
+                <span class="text-xs text-brand-dark/60"><i class="fa-solid fa-star text-amber-500"></i> 4.9 (145)</span>
+              </div>
+              <h3 class="text-xl font-serif font-bold text-brand-dark group-hover:text-brand-red transition-colors">Lotus Biscoff Deluxe Swirl</h3>
+              <p class="text-brand-dark/70 text-xs mt-2 line-clamp-2">Limpahan olesan biskuit Lotus Biscoff karamel di atasnya dengan biskuit renyah utuh sebagai garnish.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-brand-dark/10 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] text-brand-dark/60 uppercase">Harga</p>
+                <p class="text-lg font-bold text-brand-dark">Rp 95.000</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="addToCart(3, 'Lotus Biscoff Deluxe Swirl', 95000, '20x20 cm')" class="bg-brand-dark hover:bg-brand-medium text-white px-3 py-2.5 rounded-xl transition-all flex items-center gap-1 text-xs font-bold shadow-md" title="Tambah ke keranjang">
+                  <i class="fa-solid fa-cart-plus"></i>
+                </button>
+                <button onclick="directWAProduct('Lotus Biscoff Deluxe Swirl', 'Rp 95.000', '20x20 cm')" class="bg-green-600 hover:bg-green-700 text-white px-3.5 py-2.5 rounded-xl transition-all flex items-center gap-1.5 text-xs font-bold shadow-md">
+                  <i class="fa-brands fa-whatsapp text-sm"></i> Pesan WA
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Card 4 -->
+          <div class="product-item topping bg-white rounded-3xl p-5 border border-brand-dark/10 shadow-card hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+            <div>
+              <div class="relative overflow-hidden rounded-2xl bg-brand-bg h-56 mb-4">
+                <span class="absolute top-3 left-3 bg-brand-dark text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10 shadow-md">Creamy Cheese</span>
+                <img src="https://cdn.phototourl.com/free/2026-08-13-d2bad674-7902-4e23-9c6f-13b8eae5392f.jpg" alt="Cream Cheese Swirl Special" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-semibold text-brand-red">Ukuran 20x10 cm</span>
+                <span class="text-xs text-brand-dark/60"><i class="fa-solid fa-star text-amber-500"></i> 4.8 (98)</span>
+              </div>
+              <h3 class="text-xl font-serif font-bold text-brand-dark group-hover:text-brand-red transition-colors">Cream Cheese Swirl Special</h3>
+              <p class="text-brand-dark/70 text-xs mt-2 line-clamp-2">Perpaduan rasa pahit manis cokelat murni dengan cream cheese gurih yang dilelehkan bermotif marbel.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-brand-dark/10 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] text-brand-dark/60 uppercase">Harga</p>
+                <p class="text-lg font-bold text-brand-dark">Rp 68.000</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="addToCart(4, 'Cream Cheese Swirl Special', 68000, '20x10 cm')" class="bg-brand-dark hover:bg-brand-medium text-white px-3 py-2.5 rounded-xl transition-all flex items-center gap-1 text-xs font-bold shadow-md" title="Tambah ke keranjang">
+                  <i class="fa-solid fa-cart-plus"></i>
+                </button>
+                <button onclick="directWAProduct('Cream Cheese Swirl Special', 'Rp 68.000', '20x10 cm')" class="bg-green-600 hover:bg-green-700 text-white px-3.5 py-2.5 rounded-xl transition-all flex items-center gap-1.5 text-xs font-bold shadow-md">
+                  <i class="fa-brands fa-whatsapp text-sm"></i> Pesan WA
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Card 5 -->
+          <div class="product-item bites bg-white rounded-3xl p-5 border border-brand-dark/10 shadow-card hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+            <div>
+              <div class="relative overflow-hidden rounded-2xl bg-brand-bg h-56 mb-4">
+                <span class="absolute top-3 left-3 bg-brand-red text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10 shadow-md">Praktis & Snack</span>
+                <img src="https://cdn.phototourl.com/free/2026-08-13-71e38114-7275-41c6-87ea-fa3990050dbe.jpg" alt="MIMI Mini Bites Box Mix" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-semibold text-brand-red">Isi 25 Potong Bite-Size</span>
+                <span class="text-xs text-brand-dark/60"><i class="fa-solid fa-star text-amber-500"></i> 4.9 (310)</span>
+              </div>
+              <h3 class="text-xl font-serif font-bold text-brand-dark group-hover:text-brand-red transition-colors">MIMI Mini Bites Box Mix</h3>
+              <p class="text-brand-dark/70 text-xs mt-2 line-clamp-2">Brownies potong mini sekali gigit dengan 5 kombinasi topping berbeda (Almond, Biscoff, Cheese, Choco, Oreo).</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-brand-dark/10 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] text-brand-dark/60 uppercase">Harga</p>
+                <p class="text-lg font-bold text-brand-dark">Rp 75.000</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="addToCart(5, 'MIMI Mini Bites Box Mix', 75000, '25 Pcs Mini')" class="bg-brand-dark hover:bg-brand-medium text-white px-3 py-2.5 rounded-xl transition-all flex items-center gap-1 text-xs font-bold shadow-md" title="Tambah ke keranjang">
+                  <i class="fa-solid fa-cart-plus"></i>
+                </button>
+                <button onclick="directWAProduct('MIMI Mini Bites Box Mix', 'Rp 75.000', '25 Pcs Mini')" class="bg-green-600 hover:bg-green-700 text-white px-3.5 py-2.5 rounded-xl transition-all flex items-center gap-1.5 text-xs font-bold shadow-md">
+                  <i class="fa-brands fa-whatsapp text-sm"></i> Pesan WA
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Card 6 -->
+          <div class="product-item fudgy bg-white rounded-3xl p-5 border border-brand-dark/10 shadow-card hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+            <div>
+              <div class="relative overflow-hidden rounded-2xl bg-brand-bg h-56 mb-4">
+                <span class="absolute top-3 left-3 bg-brand-gold text-brand-dark text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10 shadow-md">Gift & Ultah</span>
+                <img src="https://cdn.phototourl.com/free/2026-08-13-4a7abb02-3f8a-4e94-b96b-125a92bce08f.jpg" alt="Birthday & Hampers Brownies Box" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-semibold text-brand-red">Ukuran 20x20 cm + Pita + Kartu</span>
+                <span class="text-xs text-brand-dark/60"><i class="fa-solid fa-star text-amber-500"></i> 5.0 (85)</span>
+              </div>
+              <h3 class="text-xl font-serif font-bold text-brand-dark group-hover:text-brand-red transition-colors">Birthday & Hampers Brownies Box</h3>
+              <p class="text-brand-dark/70 text-xs mt-2 line-clamp-2">Sekat 16 atau 25 potongan brownies dengan ucapan custom, lilin ulang tahun, dan kemasan pita hampers mewah.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-brand-dark/10 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] text-brand-dark/60 uppercase">Harga</p>
+                <p class="text-lg font-bold text-brand-dark">Rp 110.000</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="addToCart(6, 'Birthday & Hampers Box', 110000, '20x20 cm Gift')" class="bg-brand-dark hover:bg-brand-medium text-white px-3 py-2.5 rounded-xl transition-all flex items-center gap-1 text-xs font-bold shadow-md" title="Tambah ke keranjang">
+                  <i class="fa-solid fa-cart-plus"></i>
+                </button>
+                <button onclick="directWAProduct('Birthday & Hampers Brownies Box', 'Rp 110.000', '20x20 cm Gift')" class="bg-green-600 hover:bg-green-700 text-white px-3.5 py-2.5 rounded-xl transition-all flex items-center gap-1.5 text-xs font-bold shadow-md">
+                  <i class="fa-brands fa-whatsapp text-sm"></i> Pesan WA
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= CUSTOM BOX BUILDER ================= -->
+    <section id="custom" class="py-16 bg-white border-y border-brand-dark/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-brand-bg rounded-3xl p-6 sm:p-10 border border-brand-dark/15 shadow-custom">
+          
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <div class="lg:col-span-5 space-y-4">
+              <span class="inline-block bg-brand-red/10 text-brand-red px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Interactive Builder</span>
+              <h2 class="text-3xl font-serif font-bold text-brand-dark">Rancang Custom Box Brownies MIMI Anda!</h2>
+              <p class="text-brand-dark/80 text-sm leading-relaxed">
+                Pilih ukuran kotak, varian adonan, dan sekat topping sesuai selera impian Anda. Cocok untuk hadiah ulang tahun, perayaan kantor, atau dinikmati bersama keluarga.
+              </p>
+
+              <!-- Live Summary Box -->
+              <div class="bg-white p-5 rounded-2xl border border-brand-dark/10 shadow-sm mt-6">
+                <p class="text-xs uppercase font-bold text-brand-dark/60 mb-2">Ringkasan Custom Pilihan:</p>
+                <div class="space-y-1.5 text-xs sm:text-sm">
+                  <div class="flex justify-between"><span class="text-brand-dark/70">Ukuran Box:</span> <span id="summary-size" class="font-bold text-brand-dark">20x20 cm (Sekat 16)</span></div>
+                  <div class="flex justify-between"><span class="text-brand-dark/70">Adonan Base:</span> <span id="summary-base" class="font-bold text-brand-dark">Classic Dark Fudgy</span></div>
+                  <div class="flex justify-between"><span class="text-brand-dark/70">Topping:</span> <span id="summary-toppings" class="font-bold text-brand-red">Almond + Biscoff + Cheese</span></div>
+                </div>
+                <div class="pt-3 mt-3 border-t border-brand-dark/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <div>
+                    <p class="text-[10px] text-brand-dark/60 uppercase">Total Estimasi</p>
+                    <p id="custom-price" class="text-xl font-bold text-brand-dark">Rp 90.000</p>
+                  </div>
+                  <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <button onclick="addCustomToCart()" class="bg-brand-dark hover:bg-brand-medium text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-md transition-all flex-1 sm:flex-none text-center">
+                      + Keranjang
+                    </button>
+                    <button onclick="directWACustomBox()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-md transition-all flex items-center justify-center gap-1.5 flex-1 sm:flex-none">
+                      <i class="fa-brands fa-whatsapp text-sm"></i> Pesan WA
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Builder Steps -->
+            <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-brand-dark/10 space-y-6">
+              
+              <!-- Step 1: Size -->
+              <div>
+                <label class="block text-xs font-bold text-brand-dark uppercase tracking-wider mb-2">1. Pilih Ukuran Box & Sekat</label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <button type="button" onclick="selectSize('20x10 cm (Sekat 8)', 60000)" class="size-btn active p-3 text-left rounded-xl border-2 border-brand-dark bg-brand-bg/50">
+                    <p class="font-bold text-xs text-brand-dark">20x10 cm</p>
+                    <p class="text-[10px] text-brand-dark/70">Sekat 8 Potong</p>
+                  </button>
+                  <button type="button" onclick="selectSize('20x20 cm (Sekat 16)', 90000)" class="size-btn p-3 text-left rounded-xl border border-brand-dark/20 hover:border-brand-dark">
+                    <p class="font-bold text-xs text-brand-dark">20x20 cm</p>
+                    <p class="text-[10px] text-brand-dark/70">Sekat 16 Potong</p>
+                  </button>
+                  <button type="button" onclick="selectSize('20x20 cm (Sekat 25)', 95000)" class="size-btn p-3 text-left rounded-xl border border-brand-dark/20 hover:border-brand-dark">
+                    <p class="font-bold text-xs text-brand-dark">20x20 cm Mini</p>
+                    <p class="text-[10px] text-brand-dark/70">Sekat 25 Potong</p>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 2: Base Dough -->
+              <div>
+                <label class="block text-xs font-bold text-brand-dark uppercase tracking-wider mb-2">2. Pilih Varian Adonan Cokelat</label>
+                <div class="grid grid-cols-2 gap-3">
+                  <button type="button" onclick="selectBase('Classic Dark Fudgy', 0)" class="base-btn active p-3 text-left rounded-xl border-2 border-brand-dark bg-brand-bg/50">
+                    <p class="font-bold text-xs text-brand-dark">Classic Dark Fudgy</p>
+                    <p class="text-[10px] text-brand-dark/70">Signature 100% Cocoa</p>
+                  </button>
+                  <button type="button" onclick="selectBase('Red Velvet Fudgy', 5000)" class="base-btn p-3 text-left rounded-xl border border-brand-dark/20 hover:border-brand-dark">
+                    <p class="font-bold text-xs text-brand-dark">Red Velvet Cream (+5k)</p>
+                    <p class="text-[10px] text-brand-dark/70">Aroma Vanila Soft Cheese</p>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 3: Toppings Multi-select -->
+              <div>
+                <label class="block text-xs font-bold text-brand-dark uppercase tracking-wider mb-2">3. Pilih Kombinasi Topping (Bisa Pilih Hingga 3)</label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl border border-brand-dark/20 cursor-pointer hover:bg-brand-bg/30">
+                    <input type="checkbox" value="Almond Slice" onchange="updateToppings()" checked class="topping-check accent-brand-red">
+                    <span class="text-xs font-semibold text-brand-dark">Almond Slice</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl border border-brand-dark/20 cursor-pointer hover:bg-brand-bg/30">
+                    <input type="checkbox" value="Lotus Biscoff" onchange="updateToppings()" checked class="topping-check accent-brand-red">
+                    <span class="text-xs font-semibold text-brand-dark">Lotus Biscoff</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl border border-brand-dark/20 cursor-pointer hover:bg-brand-bg/30">
+                    <input type="checkbox" value="Cheese Swirl" onchange="updateToppings()" checked class="topping-check accent-brand-red">
+                    <span class="text-xs font-semibold text-brand-dark">Cheese Swirl</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl border border-brand-dark/20 cursor-pointer hover:bg-brand-bg/30">
+                    <input type="checkbox" value="Choco Chips" onchange="updateToppings()" class="topping-check accent-brand-red">
+                    <span class="text-xs font-semibold text-brand-dark">Choco Chips</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl border border-brand-dark/20 cursor-pointer hover:bg-brand-bg/30">
+                    <input type="checkbox" value="Oreo Crumb" onchange="updateToppings()" class="topping-check accent-brand-red">
+                    <span class="text-xs font-semibold text-brand-dark">Oreo Crumb</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl border border-brand-dark/20 cursor-pointer hover:bg-brand-bg/30">
+                    <input type="checkbox" value="Marshmallow" onchange="updateToppings()" class="topping-check accent-brand-red">
+                    <span class="text-xs font-semibold text-brand-dark">Marshmallow</span>
+                  </label>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section id="testimoni" class="py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-brand-red font-bold text-sm uppercase tracking-widest">Ulasan Pelanggan</span>
+          <h2 class="text-3xl sm:text-4xl font-serif font-bold text-brand-dark mt-1">Kata Mereka Tentang Brownies MIMI</h2>
+          <p class="text-brand-dark/70 text-sm mt-2">Kepuasan rasa dan kualitas bahan selalu menjadi prioritas utama kami.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <div class="bg-white p-6 rounded-2xl border border-brand-dark/10 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex text-amber-500 text-sm gap-1 mb-3">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-brand-dark/80 text-xs sm:text-sm leading-relaxed italic">
+                "Asli shiny crust-nya beneran keluar dan pas digigit cokelatnya lumer banget! Nggak terlalu manis yang bikin enek, rasa dark cocoa-nya dapet banget."
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-brand-dark/10 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-brand-red text-white font-bold flex items-center justify-center text-sm">
+                N
+              </div>
+              <div>
+                <p class="font-bold text-xs text-brand-dark">Nadia Sarah</p>
+                <p class="text-[10px] text-brand-dark/60">Verified Buyer - Jakarta</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-brand-dark/10 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex text-amber-500 text-sm gap-1 mb-3">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-brand-dark/80 text-xs sm:text-sm leading-relaxed italic">
+                "Order Custom Box untuk ulang tahun teman, kemasannya rapi & pita cantiknya bikin mewah. Biscoff toppingnya melimpah bgt. Fix bakal langganan!"
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-brand-dark/10 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-brand-dark text-brand-gold font-bold flex items-center justify-center text-sm">
+                R
+              </div>
+              <div>
+                <p class="font-bold text-xs text-brand-dark">Rian Pradipta</p>
+                <p class="text-[10px] text-brand-dark/60">Verified Buyer - Bandung</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-brand-dark/10 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex text-amber-500 text-sm gap-1 mb-3">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-brand-dark/80 text-xs sm:text-sm leading-relaxed italic">
+                "Mini Bites Box-nya cocok banget buat cemilan kantor pas meeting. Sekali gigit lumer di mulut. Pengiriman paket sameday juga super cepat."
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-brand-dark/10 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-brand-gold text-brand-dark font-bold flex items-center justify-center text-sm">
+                A
+              </div>
+              <div>
+                <p class="font-bold text-xs text-brand-dark">Amelia Putri</p>
+                <p class="text-[10px] text-brand-dark/60">Verified Buyer - Surabaya</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================= ORDER STEPS ================= -->
+    <section class="py-12 bg-brand-dark text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <h2 class="text-2xl sm:text-3xl font-serif font-bold">Cara Mudah Memesan di Brownies MIMI</h2>
+          <p class="text-white/70 text-xs sm:text-sm mt-1">Hanya butuh 3 langkah singkat hingga pesanan Anda diproses & dikirim fresh</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-brand-red text-white text-2xl font-bold flex items-center justify-center mb-4 shadow-lg border-2 border-brand-gold">1</div>
+            <h3 class="font-serif font-bold text-lg mb-1">Pilih Menu / Custom Box</h3>
+            <p class="text-xs text-white/70 max-w-xs">Pilih varian brownies favorit Anda atau buat racikan custom topping favorit.</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-brand-red text-white text-2xl font-bold flex items-center justify-center mb-4 shadow-lg border-2 border-brand-gold">2</div>
+            <h3 class="font-serif font-bold text-lg mb-1">Konfirmasi via WhatsApp</h3>
+            <p class="text-xs text-white/70 max-w-xs">Sistem akan menyusun format order otomatis secara rapi untuk dikirim ke Admin WA.</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-brand-red text-white text-2xl font-bold flex items-center justify-center mb-4 shadow-lg border-2 border-brand-gold">3</div>
+            <h3 class="font-serif font-bold text-lg mb-1">Panggangan Fresh & Kirim</h3>
+            <p class="text-xs text-white/70 max-w-xs">Brownies dipanggang fresh di hari yang sama dan dikirim aman langsung ke alamat Anda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ================= FOOTER & CONTACT ================= -->
+  <footer id="kontak" class="bg-[#2C180B] text-white pt-16 pb-8 border-t border-brand-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Brand Info -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="https://cdn.phototourl.com/free/2026-08-13-f59cecad-99b8-4245-ad32-f59ba3409fab.png" alt="Logo Brownies MIMI" class="h-16 w-auto object-contain">
+          </div>
+          <p class="text-xs text-white/70 leading-relaxed max-w-sm">
+            Brand brownies artisan pilihan utama bagi pecinta cokelat murni. Mengutamakan bahan premium, tekstur fudgy lumer, serta penampilan elegan.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-red flex items-center justify-center text-sm transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-red flex items-center justify-center text-sm transition-colors" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://wa.me/6285775339773?text=Halo%20Brownies%20MIMI,%20saya%20ingin%20bertanya%20mengenai%20pemesanan%20brownies." target="_blank" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-red flex items-center justify-center text-sm transition-colors" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-serif font-bold text-sm uppercase text-brand-gold tracking-wider">Navigasi Cepat</h4>
+          <ul class="space-y-2 text-xs text-white/70">
+            <li><a href="#home" class="hover:text-white transition-colors">Beranda</a></li>
+            <li><a href="#menu" class="hover:text-white transition-colors">Katalog Menu</a></li>
+            <li><a href="#custom" class="hover:text-white transition-colors">Custom Box Builder</a></li>
+            <li><a href="#keunggulan" class="hover:text-white transition-colors">Kualitas Bahan</a></li>
+            <li><a href="#testimoni" class="hover:text-white transition-colors">Ulasan Pembeli</a></li>
+          </ul>
+        </div>
+
+        <!-- Store & Hours -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-serif font-bold text-sm uppercase text-brand-gold tracking-wider">Outlet & Jam Operasional</h4>
+          <div class="space-y-2 text-xs text-white/70">
+            <p class="flex items-start gap-2">
+              <i class="fa-solid fa-location-dot text-brand-red mt-0.5"></i>
+              <span>Jl. Kuliner Lezat No. 88, Pusat Kota, Indonesia</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <i class="fa-solid fa-clock text-brand-gold"></i>
+              <span>Senin - Minggu: 08:00 - 20:00 WIB</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <i class="fa-solid fa-phone text-brand-gold"></i>
+              <a href="https://wa.me/6285775339773" target="_blank" class="hover:underline text-white font-medium">+62 857-7533-9773</a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-white/50 gap-4">
+        <p>© 2026 Brownies MIMI. Semua Hak Cipta Dilindungi.</p>
+        <p>Dibuat khusus sesuai identitas brand & logo Brownies MIMI.</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ================= FLOATING WHATSAPP BUTTON ================= -->
+  <a href="https://wa.me/6285775339773?text=Halo%20Brownies%20MIMI,%20saya%20ingin%20memesan%20brownies." target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white p-3.5 rounded-full shadow-2xl flex items-center justify-center transition-all hover:scale-110 border-2 border-white group" aria-label="Chat WhatsApp">
+    <i class="fa-brands fa-whatsapp text-3xl"></i>
+    <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out text-xs font-bold px-0 group-hover:px-2">
+      Chat WA
+    </span>
+  </a>
+
+
+  <!-- ================= SHOPPING CART MODAL ================= -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex justify-end transition-opacity duration-300">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col justify-between transform transition-transform duration-300">
+      
+      <!-- Cart Header -->
+      <div class="p-5 border-b border-brand-dark/10 bg-brand-bg flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-brand-red text-xl"></i>
+          <h3 class="font-serif font-bold text-lg text-brand-dark">Keranjang Belanja</h3>
+        </div>
+        <button onclick="toggleCartModal()" class="text-brand-dark/60 hover:text-brand-dark text-xl p-1" aria-label="Tutup Keranjang">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items" class="p-5 overflow-y-auto flex-1 space-y-4">
+        <div class="text-center py-12 text-brand-dark/50 space-y-3">
+          <i class="fa-solid fa-basket-shopping text-4xl text-brand-dark/20"></i>
+          <p class="text-sm">Keranjang Anda masih kosong.</p>
+        </div>
+      </div>
+
+      <!-- Cart Footer & Order Details Form -->
+      <div class="p-5 border-t border-brand-dark/10 bg-brand-bg space-y-4">
+        
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between text-brand-dark/70">
+            <span>Subtotal Produk:</span>
+            <span id="cart-subtotal" class="font-bold text-brand-dark">Rp 0</span>
+          </div>
+          <div class="flex justify-between text-brand-dark/70">
+            <span>Estimasi Pengiriman:</span>
+            <span class="text-brand-red font-semibold">Dihitung saat konfirmasi WA</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-brand-dark pt-2 border-t border-brand-dark/10">
+            <span>Total Belanja:</span>
+            <span id="cart-total" class="text-brand-red">Rp 0</span>
+          </div>
+        </div>
+
+        <!-- Customer Quick Note Form -->
+        <div class="space-y-2">
+          <input type="text" id="cust-name" placeholder="Nama Lengkap Anda" class="w-full text-xs p-2.5 rounded-xl border border-brand-dark/20 focus:outline-none focus:border-brand-red bg-white">
+          <textarea id="cust-notes" rows="2" placeholder="Catatan Khusus (cth: Ucapan kartu ultah, sekat dipotong 16)" class="w-full text-xs p-2.5 rounded-xl border border-brand-dark/20 focus:outline-none focus:border-brand-red bg-white resize-none"></textarea>
+        </div>
+
+        <button onclick="checkoutWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white py-3.5 rounded-xl font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Checkout Via WhatsApp</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================= JAVASCRIPT STATE & LOGIC ================= -->
+  <script>
+    const waNumber = '6285775339773'; // Nomor WhatsApp Admin Brownies MIMI
+
+    let cart = [];
+
+    let customBox = {
+      size: '20x10 cm (Sekat 8)',
+      basePrice: 60000,
+      base: 'Classic Dark Fudgy',
+      baseExtra: 0,
+      toppings: ['Almond Slice', 'Lotus Biscoff', 'Cheese Swirl']
+    };
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function toggleCartModal() {
+      const modal = document.getElementById('cart-modal');
+      modal.classList.toggle('hidden');
+    }
+
+    function filterMenu(category) {
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-brand-dark', 'text-white', 'active');
+        btn.classList.add('bg-white', 'text-brand-dark');
+      });
+
+      event.target.classList.remove('bg-white', 'text-brand-dark');
+      event.target.classList.add('bg-brand-dark', 'text-white', 'active');
+
+      const items = document.querySelectorAll('.product-item');
+      items.forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // Direct WhatsApp Order for single product
+    function directWAProduct(productName, price, size) {
+      let message = `*HALO ADMIN BROWNIES MIMI, SAYA INGIN PESAN*\n\n`;
+      message += `*Produk:* ${productName}\n`;
+      message += `*Ukuran:* ${size}\n`;
+      message += `*Harga:* ${price}\n\n`;
+      message += `Mohon diinfokan ketersediaan stok & ongkos kirim ke lokasi saya. Terima kasih! 🍫✨`;
+
+      const encodedMsg = encodeURIComponent(message);
+      window.open(`https://wa.me/${waNumber}?text=${encodedMsg}`, '_blank');
+    }
+
+    // Direct WhatsApp Order for Custom Box
+    function directWACustomBox() {
+      const total = customBox.basePrice + customBox.baseExtra;
+      const toppingText = customBox.toppings.length > 0 ? customBox.toppings.join(', ') : 'Tanpa Topping';
+
+      let message = `*HALO ADMIN BROWNIES MIMI, SAYA INGIN PESAN CUSTOM BOX*\n\n`;
+      message += `*Ukuran Box:* ${customBox.size}\n`;
+      message += `*Varian Adonan Base:* ${customBox.base}\n`;
+      message += `*Pilihan Topping:* ${toppingText}\n`;
+      message += `*Estimasi Harga:* Rp ${total.toLocaleString('id-ID')}\n\n`;
+      message += `Mohon bantuannya untuk proses pemesanan custom ini. Terima kasih! 🍫✨`;
+
+      const encodedMsg = encodeURIComponent(message);
+      window.open(`https://wa.me/${waNumber}?text=${encodedMsg}`, '_blank');
+    }
+
+    function addToCart(id, name, price, size) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, name, price, size, qty: 1 });
+      }
+      updateCartUI();
+      toggleCartModal();
+    }
+
+    function addCustomToCart() {
+      const totalPrice = customBox.basePrice + customBox.baseExtra;
+      const customName = `Custom Box (${customBox.base} - ${customBox.toppings.join(', ')})`;
+      const id = 'custom-' + Date.now();
+      
+      cart.push({
+        id: id,
+        name: customName,
+        price: totalPrice,
+        size: customBox.size,
+        qty: 1
+      });
+
+      updateCartUI();
+      toggleCartModal();
+    }
+
+    function updateQty(id, delta) {
+      const index = cart.findIndex(item => item.id === id);
+      if (index !== -1) {
+        cart[index].qty += delta;
+        if (cart[index].qty <= 0) {
+          cart.splice(index, 1);
+        }
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count').innerText = totalCount;
+
+      const container = document.getElementById('cart-items');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const totalEl = document.getElementById('cart-total');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-brand-dark/50 space-y-3">
+            <i class="fa-solid fa-basket-shopping text-4xl text-brand-dark/20"></i>
+            <p class="text-sm">Keranjang Anda masih kosong.</p>
+          </div>
+        `;
+        subtotalEl.innerText = 'Rp 0';
+        totalEl.innerText = 'Rp 0';
+        return;
+      }
+
+      let subtotal = 0;
+      let html = '';
+
+      cart.forEach(item => {
+        const itemTotal = item.price * item.qty;
+        subtotal += itemTotal;
+
+        html += `
+          <div class="flex items-center justify-between p-3 bg-brand-bg/60 rounded-xl border border-brand-dark/10">
+            <div class="space-y-0.5 max-w-[200px]">
+              <p class="font-bold text-xs text-brand-dark line-clamp-2">${item.name}</p>
+              <p class="text-[10px] text-brand-red font-semibold">${item.size}</p>
+              <p class="text-xs text-brand-dark/70">Rp ${item.price.toLocaleString('id-ID')}</p>
+            </div>
+            
+            <div class="flex items-center gap-2">
+              <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-white border border-brand-dark/20 flex items-center justify-center text-xs font-bold text-brand-dark hover:bg-brand-red hover:text-white">
+                -
+              </button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-white border border-brand-dark/20 flex items-center justify-center text-xs font-bold text-brand-dark hover:bg-brand-red hover:text-white">
+                +
+              </button>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      subtotalEl.innerText = `Rp ${subtotal.toLocaleString('id-ID')}`;
+      totalEl.innerText = `Rp ${subtotal.toLocaleString('id-ID')}`;
+    }
+
+    function selectSize(sizeName, price) {
+      customBox.size = sizeName;
+      customBox.basePrice = price;
+
+      document.querySelectorAll('.size-btn').forEach(btn => {
+        btn.classList.remove('active', 'border-2', 'border-brand-dark', 'bg-brand-bg/50');
+        btn.classList.add('border-brand-dark/20');
+      });
+      event.currentTarget.classList.add('active', 'border-2', 'border-brand-dark', 'bg-brand-bg/50');
+
+      updateCustomSummary();
+    }
+
+    function selectBase(baseName, extra) {
+      customBox.base = baseName;
+      customBox.baseExtra = extra;
+
+      document.querySelectorAll('.base-btn').forEach(btn => {
+        btn.classList.remove('active', 'border-2', 'border-brand-dark', 'bg-brand-bg/50');
+        btn.classList.add('border-brand-dark/20');
+      });
+      event.currentTarget.classList.add('active', 'border-2', 'border-brand-dark', 'bg-brand-bg/50');
+
+      updateCustomSummary();
+    }
+
+    function updateToppings() {
+      const checkedBoxes = document.querySelectorAll('.topping-check:checked');
+      customBox.toppings = Array.from(checkedBoxes).map(cb => cb.value);
+      updateCustomSummary();
+    }
+
+    function updateCustomSummary() {
+      document.getElementById('summary-size').innerText = customBox.size;
+      document.getElementById('summary-base').innerText = customBox.base;
+      document.getElementById('summary-toppings').innerText = customBox.toppings.length > 0 ? customBox.toppings.join(' + ') : 'Tanpa Topping';
+
+      const total = customBox.basePrice + customBox.baseExtra;
+      document.getElementById('custom-price').innerText = `Rp ${total.toLocaleString('id-ID')}`;
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        alert('Keranjang belanja Anda masih kosong!');
+        return;
+      }
+
+      const name = document.getElementById('cust-name').value.trim() || 'Pelanggan';
+      const notes = document.getElementById('cust-notes').value.trim() || '-';
+
+      let message = `*HALO ADMIN BROWNIES MIMI, SAYA INGIN PESAN*\n\n`;
+      message += `*Nama Pemesan:* ${name}\n`;
+      message += `*Rincian Pesanan:*\n`;
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+        message += `${index + 1}. *${item.name}* (${item.size})\n   Qty: ${item.qty} x Rp ${item.price.toLocaleString('id-ID')} = Rp ${itemTotal.toLocaleString('id-ID')}\n`;
+      });
+
+      message += `\n*Total Pembayaran:* Rp ${total.toLocaleString('id-ID')}\n`;
+      message += `*Catatan Khusus:* ${notes}\n\n`;
+      message += `Mohon diinfokan total dengan ongkos kirim dan rekening pembayarannya. Terima kasih! 🍫✨`;
+
+      const encodedMsg = encodeURIComponent(message);
+      window.open(`https://wa.me/${waNumber}?text=${encodedMsg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
+
 
